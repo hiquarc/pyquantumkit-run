@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyquantumkit-run"
-version = "0.0.1"
+version = "0.1.0"
 description = "A cross-platform executor for quantum circuits and programs written by PyQuantumKit, supporting mainstream quantum cloud platforms."
 readme = "README.md"
 license = {text = "MIT"}
