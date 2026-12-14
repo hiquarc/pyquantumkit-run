@@ -4,6 +4,39 @@
 
 A cross-platform executor for quantum circuits and programs written with PyQuantumKit, supporting mainstream quantum cloud platforms.
 
+## Installation
+
+Install pyquantumkit-run and its core dependencies:
+
+```sh
+pip install pyquantumkit-run
+```
+
+Platform SDKs are available as optional dependencies. For example, the following command installs both pyquantumkit-run and the pyqpanda3 backend:
+
+```sh
+pip install "pyquantumkit-run[pyqpanda3]"
+```
+
+Install other backends as needed:
+
+| Backend | Installation command |
+| --- | --- |
+| Qiskit | `pip install "pyquantumkit-run[qiskit]"` |
+| Origin Quantum (pyqpanda3) | `pip install "pyquantumkit-run[pyqpanda3]"` |
+| Quafu local simulator | `pip install "pyquantumkit-run[quafu]"` |
+| Quafu cloud platform | `pip install "pyquantumkit-run[quafu-sdk]"` |
+| Tianyan | `pip install "pyquantumkit-run[cqlib]"` |
+| IQM | `pip install "pyquantumkit-run[iqm]"` |
+| OpenQuantum | `pip install "pyquantumkit-run[openquantum]"` |
+| Wuyue | `pip install "pyquantumkit-run[wuyue]"` |
+
+To install multiple backends at once, separate their names with commas:
+
+```sh
+pip install "pyquantumkit-run[qiskit,pyqpanda3]"
+```
+
 ## Write Once, Run Anywhere
 
 pyquantumkit-run provides a unified `run()` method. At runtime, it reads command-line arguments such as `-provider`, `-backend`, and `-shots`, so you can switch between local simulators and quantum processing units (QPUs) without modifying your program:

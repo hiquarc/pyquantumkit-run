@@ -4,6 +4,39 @@
 
 一个跨平台的量子线路和量子程序执行器，适用于由 PyQuantumKit 编写的程序，支持主流量子云平台。
 
+## 安装
+
+安装 pyquantumkit-run 及其核心依赖：
+
+```sh
+pip install pyquantumkit-run
+```
+
+各平台的 SDK 通过可选依赖安装。例如，以下命令会同时安装 pyquantumkit-run 和 pyqpanda3 后端：
+
+```sh
+pip install "pyquantumkit-run[pyqpanda3]"
+```
+
+其他后端可按需安装：
+
+| 后端 | 安装命令 |
+| --- | --- |
+| Qiskit | `pip install "pyquantumkit-run[qiskit]"` |
+| 本源量子（pyqpanda3） | `pip install "pyquantumkit-run[pyqpanda3]"` |
+| Quafu 本地模拟器 | `pip install "pyquantumkit-run[quafu]"` |
+| Quafu 云平台 | `pip install "pyquantumkit-run[quafu-sdk]"` |
+| 天衍 | `pip install "pyquantumkit-run[cqlib]"` |
+| IQM | `pip install "pyquantumkit-run[iqm]"` |
+| OpenQuantum | `pip install "pyquantumkit-run[openquantum]"` |
+| 五岳 | `pip install "pyquantumkit-run[wuyue]"` |
+
+也可以在方括号中用逗号分隔多个后端，一次安装所需依赖，例如：
+
+```sh
+pip install "pyquantumkit-run[qiskit,pyqpanda3]"
+```
+
 ## 一次编写，到处运行
 
 pyquantumkit-run 提供了统一的 `run()` 方法。运行时会读取命令行中的 `-provider`、`-backend` 和 `-shots` 等参数，因此切换本地模拟器或量子真机不需要修改程序：
