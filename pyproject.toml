@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyquantumkit-run"
-version = "0.1.0"
+version = "0.1.1"
 description = "A cross-platform executor for quantum circuits and programs written by PyQuantumKit, supporting mainstream quantum cloud platforms."
 readme = "README.md"
 license = {text = "MIT"}
@@ -35,7 +35,7 @@ license-files = []
 
 [project.optional-dependencies]
 qiskit = ["qiskit","qiskit-aer"]
-pyqpanda3 = ["pyqpanda3"]
+originq = ["pyqpanda3"]
 quafu = ["pyquafu"]
 quafu-sdk = ["quafu-sdk"]
 cqlib = ["cqlib"]
@@ -50,6 +50,3 @@ Documentation = "https://pyquantumkit.readthedocs.io/"
 
 [tool.setuptools.packages.find]
 include = ["pqk_run*"]
-
-[tool.setuptools.package-data]
-"pyquantumkit" = ["init_frame.txt"]

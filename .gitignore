@@ -212,8 +212,9 @@ tempCodeRunnerFile.py
 # Ruff stuff:
 .ruff_cache/
 
-# PyPI configuration file
+# PyPI configuration file and local release script
 .pypirc
+publish.sh
 
 # Marimo
 marimo/_static/

@@ -12,10 +12,10 @@
 pip install pyquantumkit-run
 ```
 
-各平台的 SDK 通过可选依赖安装。例如，以下命令会同时安装 pyquantumkit-run 和 pyqpanda3 后端：
+各平台的 SDK 通过可选依赖安装。例如，以下命令会同时安装 pyquantumkit-run 和 originq 后端：
 
 ```sh
-pip install "pyquantumkit-run[pyqpanda3]"
+pip install "pyquantumkit-run[originq]"
 ```
 
 其他后端可按需安装：
@@ -23,7 +23,7 @@ pip install "pyquantumkit-run[pyqpanda3]"
 | 后端 | 安装命令 |
 | --- | --- |
 | Qiskit | `pip install "pyquantumkit-run[qiskit]"` |
-| 本源量子（pyqpanda3） | `pip install "pyquantumkit-run[pyqpanda3]"` |
+| 本源量子 | `pip install "pyquantumkit-run[originq]"` |
 | Quafu 本地模拟器 | `pip install "pyquantumkit-run[quafu]"` |
 | Quafu 云平台 | `pip install "pyquantumkit-run[quafu-sdk]"` |
 | 天衍 | `pip install "pyquantumkit-run[cqlib]"` |
@@ -34,7 +34,7 @@ pip install "pyquantumkit-run[pyqpanda3]"
 也可以在方括号中用逗号分隔多个后端，一次安装所需依赖，例如：
 
 ```sh
-pip install "pyquantumkit-run[qiskit,pyqpanda3]"
+pip install "pyquantumkit-run[qiskit,originq]"
 ```
 
 ## 一次编写，到处运行

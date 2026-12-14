@@ -12,10 +12,10 @@ Install pyquantumkit-run and its core dependencies:
 pip install pyquantumkit-run
 ```
 
-Platform SDKs are available as optional dependencies. For example, the following command installs both pyquantumkit-run and the pyqpanda3 backend:
+Platform SDKs are available as optional dependencies. For example, the following command installs both pyquantumkit-run and the originq backend:
 
 ```sh
-pip install "pyquantumkit-run[pyqpanda3]"
+pip install "pyquantumkit-run[originq]"
 ```
 
 Install other backends as needed:
@@ -23,7 +23,7 @@ Install other backends as needed:
 | Backend | Installation command |
 | --- | --- |
 | Qiskit | `pip install "pyquantumkit-run[qiskit]"` |
-| Origin Quantum (pyqpanda3) | `pip install "pyquantumkit-run[pyqpanda3]"` |
+| Origin Quantum | `pip install "pyquantumkit-run[originq]"` |
 | Quafu local simulator | `pip install "pyquantumkit-run[quafu]"` |
 | Quafu cloud platform | `pip install "pyquantumkit-run[quafu-sdk]"` |
 | Tianyan | `pip install "pyquantumkit-run[cqlib]"` |
@@ -34,7 +34,7 @@ Install other backends as needed:
 To install multiple backends at once, separate their names with commas:
 
 ```sh
-pip install "pyquantumkit-run[qiskit,pyqpanda3]"
+pip install "pyquantumkit-run[qiskit,originq]"
 ```
 
 ## Write Once, Run Anywhere
