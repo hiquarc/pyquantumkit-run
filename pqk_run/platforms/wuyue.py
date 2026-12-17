@@ -111,18 +111,64 @@ class WuYueBackend(_ProviderBackend):
         return {int(key): count for key, count in zip(textual, values.values())}
 
     @staticmethod
+    def _measurement_map(circuit: CircuitIO) -> list[tuple[int, int]]:
+        mapping = []
+        for name, qubits, cbits in circuit.get_gate_list():
+            if name.upper() in ('M', 'MEASURE'):
+                if len(qubits) != len(cbits):
+                    raise RunError('Invalid measurement map in the quantum circuit.')
+                mapping.extend(zip(qubits, cbits))
+        return sorted(mapping, key=lambda item: item[1])
+
+    @staticmethod
+    def _raw_payload(raw) -> dict:
+        if not isinstance(raw, str) or not raw.strip():
+            return {}
+        try:
+            payload = json.loads(raw)
+        except json.JSONDecodeError:
+            return {}
+        return payload if isinstance(payload, dict) else {}
+
+    @staticmethod
+    def _qubit_indexed(values: dict, circuit: CircuitIO, raw) -> bool:
+        ncbits = circuit.get_ncbits()
+        if ncbits <= 0:
+            return False
+        keys = list(WuYueBackend._outcome_keys(values))
+        if not keys or any(not isinstance(key, str) or not key or set(key) - {'0', '1'} for key in keys):
+            return False
+        if all(len(key) <= ncbits for key in keys):
+            return False
+        if any(len(key) != circuit.get_nqbits() for key in keys):
+            return False
+        payload = WuYueBackend._raw_payload(raw)
+        if 'optimization' in payload:
+            return False
+        return 'probs' in payload or 'lineResult' in payload
+
+    @staticmethod
     def _measured_counts(values: dict, ncbits: int, shots: int = None,
-                         probabilities: bool = False) -> dict[str, int]:
-        # Qz-01 and Mq-02 return one bit per chip qubit. The measured bits
-        # are the end of that string.
+                         probabilities: bool = False, measurements: list = None,
+                         nqubits: int = None, qubit_indexed: bool = False) -> dict[str, int]:
         counts = _normalize_counts(
             WuYueBackend._outcome_keys(values), ncbits, probabilities, shots,
         )
         if ncbits <= 0:
             return counts
+        if qubit_indexed:
+            if not measurements or nqubits is None:
+                raise RunError('Qubit-indexed WuYue results require circuit measurement metadata.')
         measured = {}
         for bit, count in counts.items():
-            if len(bit) > ncbits:
+            if qubit_indexed:
+                if len(bit) != nqubits:
+                    raise RunError(f'Expected a {nqubits}-qubit WuYue outcome, got {bit!r}.')
+                logical = ['0'] * ncbits
+                for qubit, cbit in measurements:
+                    logical[ncbits - cbit - 1] = bit[nqubits - qubit - 1]
+                bit = ''.join(logical)
+            elif len(bit) > ncbits:
                 bit = bit[-ncbits:]
             if count:
                 measured[bit] = measured.get(bit, 0) + count
@@ -147,19 +193,25 @@ class WuYueBackend(_ProviderBackend):
             detail = status if not raw else f'{status}: {str(raw)[:500]}'
             raise RunError(f"WuYue backend '{self.backend}' failed: {detail}")
         ncbits = circuit.get_ncbits()
+        measurements = self._measurement_map(circuit)
+        raw_result = result.get_raw_result()
+
+        def convert(values, probabilities=False):
+            return self._measured_counts(
+                values, ncbits, shots, probabilities, measurements,
+                circuit.get_nqbits(), self._qubit_indexed(values, circuit, raw_result),
+            )
+
         counts = result.get_counts() or {}
         if counts:
-            return self._measured_counts(counts, ncbits)
+            return convert(counts)
         probabilities = result.get_prob() or {}
         if probabilities:
-            return self._measured_counts(
-                {key: float(value) for key, value in probabilities.items()},
-                ncbits, shots, True,
-            )
-        raw = self._line_result(result.get_raw_result())
+            return convert({key: float(value) for key, value in probabilities.items()}, True)
+        raw = self._line_result(raw_result)
         if raw:
-            return self._measured_counts(raw, ncbits)
-        detail = str(result.get_raw_result() or '')[:500]
+            return convert(raw)
+        detail = str(raw_result or '')[:500]
         suffix = f': {detail}' if detail else ''
         raise RunError(f"WuYue backend '{self.backend}' returned no measurement results{suffix}")
 
