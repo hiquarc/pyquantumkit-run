@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=64.0", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,8 @@ name = "pyquantumkit-run"
 version = "0.1.2"
 description = "A cross-platform executor for quantum circuits and programs written by PyQuantumKit, supporting mainstream quantum cloud platforms."
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     {name = "Wei Sun", email = "sunwei@ihep.ac.cn"},
     {name = "Peixun Long", email = "longpx@ihep.ac.cn"}
@@ -15,7 +16,6 @@ authors = [
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
@@ -29,9 +29,6 @@ dependencies = [
     "pyquantumkit>=0.2.1",
 ]
 requires-python = ">=3.10"
-
-[tool.setuptools]
-license-files = []
 
 [project.optional-dependencies]
 qiskit = ["qiskit","qiskit-aer"]
