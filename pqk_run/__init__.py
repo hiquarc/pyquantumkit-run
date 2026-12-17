@@ -3,7 +3,7 @@
 #    Author: Peixun Long
 #    Computing Center, Institute of High Energy Physics, CAS
 
-__version__ = '0.1.1'
+__version__ = '0.1.2'
 import importlib
 from pyquantumkit import Supported_Frameworks, Framework_Namespace
 
